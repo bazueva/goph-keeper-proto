@@ -1,0 +1,68 @@
+syntax = "proto3";
+
+package gophkeeper;
+
+option go_package = "github.com/bazueva/goph-keeper-proto/proto";
+
+// ErrorCode определяет коды доменных ошибок сервера.
+enum ErrorCode {
+  // Код ошибки не определён.
+  ERROR_CODE_UNSPECIFIED = 0;
+
+  // Некорректный логин пользователя.
+  ERROR_CODE_INVALID_LOGIN = 1;
+
+  // Некорректный пароль пользователя.
+  ERROR_CODE_INVALID_PASSWORD = 2;
+
+  // Пользователь с указанным логином уже существует.
+  ERROR_CODE_USER_ALREADY_EXISTS = 3;
+
+  // Неверные учётные данные пользователя.
+  ERROR_CODE_INVALID_CREDENTIALS = 4;
+
+  // Токен доступа недействителен.
+  ERROR_CODE_INVALID_ACCESS_TOKEN = 5;
+
+  // Токен обновления недействителен.
+  ERROR_CODE_INVALID_REFRESH_TOKEN = 6;
+
+  // Хранилище пользователя уже существует.
+  ERROR_CODE_VAULT_ALREADY_EXISTS = 7;
+
+  // Хранилище пользователя не найдено.
+  ERROR_CODE_VAULT_NOT_FOUND = 8;
+
+  // Некорректный зашифрованный ключ хранилища.
+  ERROR_CODE_INVALID_ENCRYPTED_KEY = 9;
+
+  // Некорректная соль хранилища.
+  ERROR_CODE_INVALID_VAULT_SALT = 10;
+
+  // Некорректный тип приватных данных.
+  ERROR_CODE_INVALID_USER_DATA_TYPE = 11;
+
+  // Некорректные зашифрованные данные.
+  ERROR_CODE_INVALID_ENCRYPTED_DATA = 12;
+
+  // Некорректный nonce.
+  ERROR_CODE_INVALID_NONCE = 13;
+
+  // Некорректные бинарные данные.
+  ERROR_CODE_INVALID_BINARY_DATA = 14;
+
+  // Превышен допустимый размер приватных данных.
+  ERROR_CODE_USER_DATA_TOO_LARGE = 15;
+
+  // Приватная запись пользователя не найдена.
+  ERROR_CODE_USER_DATA_NOT_FOUND = 16;
+
+  // Версия приватной записи не соответствует текущей версии на сервере.
+  ERROR_CODE_USER_DATA_VERSION_CONFLICT = 17;
+}
+
+// ErrorDetails содержит информацию об ошибке сервера.
+message ErrorDetails {
+  // Код доменной ошибки.
+  ErrorCode code = 1;
+}
